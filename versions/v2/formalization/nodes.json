@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:oeis-a177775-ordinary-coefficient-parity:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "54f8703855aabc3811eabb5784e8038e28572aa8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/54f8703855aabc3811eabb5784e8038e28572aa8/D5/S1/Recurrence/Parity/DiagonalOrdinaryParity.lean#L17"
+      },
+      "lineage": "collected:oeis-a177775-ordinary-coefficient-parity:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a177775-ordinary-coefficient-parity",
+      "scope": "in_scope",
+      "statement": "There is exactly one $G\\in\\mathbb Z[[x]]$ with $G\\equiv x+x^2\\pmod{x^3}$ satisfying \\eqref{eq:diagonal}. For all integers $m\\ge1$ and $n\\ge1$,\n\\begin{equation}\n[x^n]G^{\\circ m}\\equiv\n\\begin{cases}\n\\displaystyle\\binom{m+j-1}{j}\\pmod 2,& n=2^j,\\\\[4pt]\n0\\pmod 2,& n\\text{ not a power of two}.\n\\end{cases}\n\\end{equation}\nAt $n=2^j$ the coefficient is odd exactly when $j$ and $m-1$ have no common $1$-bit in binary. In particular, the ordinary coefficient $[x^n]G$ is odd exactly at powers of two.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hanna's parity conjecture and the full iteration table",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a177775-ordinary-coefficient-parity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:oeis-a177775-ordinary-coefficient-parity:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "54f8703855aabc3811eabb5784e8038e28572aa8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/54f8703855aabc3811eabb5784e8038e28572aa8/D5/S1/Recurrence/Parity/DiagonalOrdinaryParity.lean#L17"
+      },
+      "lineage": "collected:oeis-a177775-ordinary-coefficient-parity:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a177775-ordinary-coefficient-parity",
+      "scope": "in_scope",
+      "statement": "The diagonal sequence $[x^n]G^{\\circ n}$ equals $1$ at $n=1$ and is even for every $n\\ge2$, as asserted in A395842 \\cite{diagonal}. More generally, in row $m=2^s$ for $s\\ge0$, the odd coefficients are exactly those with $n=2^{q2^s}$, $q\\ge0$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hanna's parity conjecture and the full iteration table",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a177775-ordinary-coefficient-parity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:oeis-a177775-ordinary-coefficient-parity:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "54f8703855aabc3811eabb5784e8038e28572aa8",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/54f8703855aabc3811eabb5784e8038e28572aa8/D5/S1/Recurrence/Parity/DiagonalOrdinaryParity.lean#L17"
+      },
+      "lineage": "collected:oeis-a177775-ordinary-coefficient-parity:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a177775-ordinary-coefficient-parity",
+      "scope": "in_scope",
+      "statement": "For any function $m:\\{3,4,\\ldots\\}\\to\\{1,2,\\ldots\\}$ there is a unique $F\\in\\mathbb Z[[x]]$ with $F\\equiv x+x^2\\pmod{x^3}$ satisfying $[x^n](F^{\\circ m(n)}-F^{\\circ(m(n)-1)})=0$ for $n>2$. Its reduction is $S$ if and only if $m(2^j)-1$ and $j-1$ have a common $1$-bit for every $j\\ge2$. In particular, with either published shift the coefficient of degree four is even, not odd.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hanna's parity conjecture and the full iteration table",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a177775-ordinary-coefficient-parity"
+    }
+  ]
+}

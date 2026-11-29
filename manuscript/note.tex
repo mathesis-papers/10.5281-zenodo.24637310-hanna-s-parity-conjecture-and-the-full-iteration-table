@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Hanna's parity conjecture and the full iteration table},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Formal power series and compositional iterates; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Hanna's parity conjecture and the full iteration table}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Paul D. Hanna's conjecture in the signed 19 May 2026 comment of OEIS A177775 (revision~10, line~6 of the sequence record): the ordinary coefficient of degree $n\ge1$ is odd exactly when $n$ is a power of two, because the defining constraint forces the reduction modulo two to be the series supported on powers of two. Composing this series gives a binary criterion for every entry of Hanna's iteration table and proves the companion evenness assertion in A395842.
+\end{abstract}
+
+\section{The full iteration table}
+For a series $F$ with zero constant term, let $F^{\circ 0}=x$ and $F^{\circ(m+1)}=F\circ F^{\circ m}$, where $\circ$ denotes substitution. Hanna defines $G=x+x^2+\cdots$ over $\mathbb Z$ by comparing adjacent entries of the iteration table \cite{ordinary}:
+\begin{equation}\label{eq:diagonal}
+[x^n]G^{\circ n}=[x^n]G^{\circ(n-1)}\qquad(n>2).
+\end{equation}
+The signed comment concerns the first row, $[x^n]G$. Its companion \cite{diagonal} concerns the diagonal, $[x^n]G^{\circ n}$. Goyal \cite[Lemma~4.1]{goyal} uses coefficient recursion for another family of Hanna's series, defined by a product of iterates rather than equality along adjacent positions. Here the additive-polynomial composition law \cite[\S2, eq.~(2.1)]{hilario} gives a single calculation for all rows in characteristic two.
+
+\begin{theorem}\label{thm:main}
+There is exactly one $G\in\mathbb Z[[x]]$ with $G\equiv x+x^2\pmod{x^3}$ satisfying \eqref{eq:diagonal}. For all integers $m\ge1$ and $n\ge1$,
+\begin{equation}\label{eq:table}
+[x^n]G^{\circ m}\equiv
+\begin{cases}
+\displaystyle\binom{m+j-1}{j}\pmod 2,& n=2^j,\\[4pt]
+0\pmod 2,& n\text{ not a power of two}.
+\end{cases}
+\end{equation}
+At $n=2^j$ the coefficient is odd exactly when $j$ and $m-1$ have no common $1$-bit in binary. In particular, the ordinary coefficient $[x^n]G$ is odd exactly at powers of two.
+\end{theorem}
+
+\begin{proof}
+Consider normalized series $F,\widetilde F$ over a commutative ring with identity, with $F-\widetilde F\equiv d x^n\pmod{x^{n+1}}$ for $n>2$. For each $m\ge0$,
+\begin{equation}\label{eq:sensitivity}
+F^{\circ m}-\widetilde F^{\circ m}\equiv md x^n\pmod{x^{n+1}}.
+\end{equation}
+At the induction step, changing the outer series contributes $d x^n$ since the inner series starts with $x$. Changing the inner series contributes $md x^n$ through the linear term of the outer series; every higher power contributes only in degrees at least $n+1$, by factoring the difference of powers. The initial case $m=0$ is zero. Thus changing the $n$th coefficient by $d$ changes the degree-$n$ difference of any two successive iterates by exactly $d$. Coefficients above degree $n$ do not enter this difference. Successively setting the differences to zero gives existence and uniqueness for \eqref{eq:diagonal} over both $\mathbb Z$ and $\mathbb F_2$, and reduction of the integer solution gives the binary one.
+
+Over $\mathbb F_2$, encode $\sum_{j\ge0}b_j x^{2^j}$ by $\sum_{j\ge0}b_j t^j$. The identity $(\sum_j b_j x^{2^j})^{2^i}=\sum_j b_j x^{2^{i+j}}$ makes substitution correspond to multiplication of the encodings: each coefficient uses only finitely many pairs of indices. In particular, the iterates of $S=\sum_{j\ge0}x^{2^j}$ are encoded by $(1-t)^{-m}$. For $m\ge1$, the coefficient at $t^j$ counts $m$-tuples of nonnegative integers summing to $j$, hence is $\binom{m+j-1}{j}$ modulo two. The difference of the encodings for $m$ and $m-1$ is $t(1-t)^{-m}$.
+
+For non-dyadic $n$, both terms of \eqref{eq:diagonal} vanish for $S$. For $n=2^j>2$, the difference in the encoding is $[t^{j-1}](1-t)^{-2^j}$. This is zero because $(1-t)^{2^j}=1-t^{2^j}$ in $\mathbb F_2[[t]]$ and $0<j-1<2^j$. Therefore $S$ satisfies \eqref{eq:diagonal}; uniqueness identifies it with the reduction of $G$. This proves \eqref{eq:table}. Finally, write a nonnegative integer $N$ in binary with digits $N_a$. In $\mathbb F_2[t]$, the identity $(1+t)^N=\prod_{a:\,N_a=1}(1+t^{2^a})$ says that $\binom{N}{j}$ is odd exactly when the $1$-bits of $j$ are contained in those of $N$. For $N=(m-1)+j$, this is equivalent to adding $m-1$ and $j$ without carries: containment allows subtraction of $j$ without borrowing, and conversely disjoint summands produce their bitwise union. The case $m=1$ gives Hanna's conjecture.
+\end{proof}
+
+\begin{corollary}\label{cor:diagonal}
+The diagonal sequence $[x^n]G^{\circ n}$ equals $1$ at $n=1$ and is even for every $n\ge2$, as asserted in A395842 \cite{diagonal}. More generally, in row $m=2^s$ for $s\ge0$, the odd coefficients are exactly those with $n=2^{q2^s}$, $q\ge0$.
+\end{corollary}
+\begin{proof}
+In row $m=2^s$, the encoding is $(1-t^{2^s})^{-1}$. Its nonzero coefficients have indices $j$ divisible by $2^s$. At a dyadic diagonal position $n=m=2^j\ge2$ this divisibility fails since $0<j<2^j$; the non-dyadic positions are even by \eqref{eq:table}. At $n=m=1$ the coefficient is $1$ by normalization.
+\end{proof}
+
+\section{Two shifted constraints}
+The cross-references A177774 and A177776 \cite{shiftminus,shiftplus} replace $m=n$ in the adjacent difference by $m=n-1$ and $m=n+1$, respectively. They do not assert the same parity conjecture. For A177774 the defining relation, program and iteration example agree with the listed fourth term $12$, rather than $39$ in the opening series printed on line~6. The following criterion explains why the dyadic support does not transfer.
+
+\begin{corollary}\label{cor:shifts}
+For any function $m:\{3,4,\ldots\}\to\{1,2,\ldots\}$ there is a unique $F\in\mathbb Z[[x]]$ with $F\equiv x+x^2\pmod{x^3}$ satisfying $[x^n](F^{\circ m(n)}-F^{\circ(m(n)-1)})=0$ for $n>2$. Its reduction is $S$ if and only if $m(2^j)-1$ and $j-1$ have a common $1$-bit for every $j\ge2$. In particular, with either published shift the coefficient of degree four is even, not odd.
+\end{corollary}
+\begin{proof}
+Existence and uniqueness follow from \eqref{eq:sensitivity}. For $S$, a non-dyadic position contributes zero to the difference. At $n=2^j>2$ the difference is $[t^{j-1}](1-t)^{-m(2^j)}$. The binary criterion in Theorem~\ref{thm:main}, with $j-1$ in place of $j$, gives the equivalence. At $n=4$ the shifted values of $m$ are $3$ and $5$. Both give $[t^1](1-t)^{-m}=1$ in $\mathbb F_2$, whereas at $n=3$ the residual is zero for $S$. The unique solution therefore agrees with $S$ through degree three and adjusts the degree-four coefficient from $1$ to $0$ by \eqref{eq:sensitivity}.
+\end{proof}
+
+\section{Proof and computation scopes}
+For ordinary coefficients, see the \href{https://github.com/the-omega-institute/trureturing/blob/54f8703855aabc3811eabb5784e8038e28572aa8/D5/S1/Recurrence/Parity/DiagonalOrdinaryParity.lean#L17}{Lean source for the oddness biconditional}: its declaration \texttt{result} covers every $n\ge1$.
+
+The \href{https://github.com/the-omega-institute/trureturing/blob/54f8703855aabc3811eabb5784e8038e28572aa8/D5/S1/Recurrence/Parity/DiagonalIterateEven.lean#L271}{Lean source for the construction and diagonal} has three relevant declarations. The normalized integer construction and its uniqueness are given by \texttt{generating\_equation} and \texttt{generating\_unique}, respectively. The declaration \texttt{hanna\_conjecture} proves divisibility by two for the diagonal at $n\ge2$.
+
+The full table formula, the row support formula, and the shifted-constraint criterion are given by the written proofs above.
+
+Exact integer composition reproduces the two OEIS prefixes through $n=20$ and tests all $20\times20$ coefficient parities with $1\le m,n\le20$ against \eqref{eq:table}. The published tables of A177775 and A395842 give an additional finite parity comparison at $1\le n\le256$. Integer composition through degree four verifies the two shifted coefficients, $12$ and $80$.
+
+\begin{thebibliography}{9}
+\bibitem{ordinary} P. D. Hanna, OEIS A177775, revision~10 (20 May 2026), signed conjecture comment of 19 May 2026 and defining formula. \href{https://github.com/oeis/oeisdata/blob/501c6189fe17530d95e5a4f90dbca228feb5713d/seq/A177/A177775.seq#L5-L6}{Sequence record}; \href{https://oeis.org/A177775/b177775.txt}{coefficient table}.
+\bibitem{diagonal} P. D. Hanna, OEIS A395842, revision~9 (23 May 2026), definition and evenness comment. \href{https://github.com/oeis/oeisdata/blob/f8cb7eeb094179cbc3eee8d51e1b47acca9c15ef/seq/A395/A395842.seq#L5-L6}{Sequence record}; \href{https://oeis.org/A395842/b395842.txt}{coefficient table}.
+\bibitem{shiftminus} P. D. Hanna, OEIS A177774, revision~2 (30 March 2012), definition and program. \href{https://github.com/oeis/oeisdata/blob/501c6189fe17530d95e5a4f90dbca228feb5713d/seq/A177/A177774.seq}{Sequence record}.
+\bibitem{shiftplus} P. D. Hanna, OEIS A177776, revision~2 (30 March 2012), definition and program. \href{https://github.com/oeis/oeisdata/blob/501c6189fe17530d95e5a4f90dbca228feb5713d/seq/A177/A177776.seq}{Sequence record}.
+\bibitem{goyal} D. D. Goyal, \emph{The iterates of a self-referential power series modulo 4: A proof of four conjectures in OEIS A396099}, October 2026, Lemma 4.1. \href{https://github.com/dvgyl/oeis-proofs/blob/55ad2bd4804b6bcefeeb6c21eb06eac8b09c45d8/preprints/A396099-Iterates-of-a-self-referential-series-modulo-4/paper.pdf}{Preprint}.
+\bibitem{hilario} C. Hilario and S. Schr\"oer, \emph{Generalizations of quasielliptic curves}, \emph{\'Epijournal de G\'eom\'etrie Alg\'ebrique} 7, article 23, \S2. \href{https://doi.org/10.46298/epiga.2024.11181}{DOI: 10.46298/epiga.2024.11181}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

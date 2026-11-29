@@ -1,0 +1,15 @@
+{
+  "id": "oeis-a177775-ordinary-coefficient-parity",
+  "revision": 2,
+  "problem_ids": ["oeis-a177775-ordinary-coefficient-parity"],
+  "topic": "Parity of the full composition table for a formal series defined by adjacent iterates",
+  "title": "Hanna's parity conjecture and the full iteration table",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We prove Paul D. Hanna's conjecture in the signed 19 May 2026 comment of OEIS A177775 (revision 10, line 6 of the sequence record): the ordinary coefficient of degree n ≥ 1 is odd exactly when n is a power of two, because the defining constraint forces the reduction modulo two to be the series supported on powers of two. Composing this series gives a binary criterion for every entry of Hanna's iteration table and proves the companion evenness assertion in A395842.",
+  "summary": "In the m-th iterate, a coefficient is odd exactly when its degree is 2^j and j and m−1 have no common set bit. DiagonalOrdinaryParity.result proves the ordinary biconditional; DiagonalIterateEven.hanna_conjecture proves the even diagonal tail. The full table, power-of-two rows and shifted-constraint criterion are covered by written proofs.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/54f8703855aabc3811eabb5784e8038e28572aa8/D5/S1/Recurrence/Parity/DiagonalOrdinaryParity.lean#L17"
+}
