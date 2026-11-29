@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "oeis-a177775-ordinary-coefficient-parity",
-  "version": 2,
-  "repository_url": "https://github.com/mathesis-papers/oeis-a177775-ordinary-coefficient-parity",
-  "site_url": "https://papers.trureturing.org/oeis-a177775-ordinary-coefficient-parity/",
   "doi": null,
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/oeis-a177775-ordinary-coefficient-parity",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/oeis-a177775-ordinary-coefficient-parity/",
   "slides": [],
-  "visualizations": []
+  "version": 2,
+  "visualizations": [],
+  "work": "oeis-a177775-ordinary-coefficient-parity"
 }
