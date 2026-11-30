@@ -5,13 +5,15 @@
 We prove Paul D. Hanna's conjecture in the signed 19 May 2026 comment of OEIS A177775 (revision 10, line 6 of the sequence record): the ordinary coefficient of degree n ≥ 1 is odd exactly when n is a power of two, because the defining constraint forces the reduction modulo two to be the series supported on powers of two. Composing this series gives a binary criterion for every entry of Hanna's iteration table and proves the companion evenness assertion in A395842.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24637311](https://doi.org/10.5281/zenodo.24637311)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24637310](https://doi.org/10.5281/zenodo.24637310)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [oeis-a177775-ordinary-coefficient-parity](https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a177775-ordinary-coefficient-parity?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Hanna's parity conjecture and the full iteration table. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a177775-ordinary-coefficient-parity?version=2
+Haobo Ma, Wenlin Zhang (2026). Hanna's parity conjecture and the full iteration table. Mathesis, version 2. https://doi.org/10.5281/zenodo.24637311
 
 ## Statement progress
 
